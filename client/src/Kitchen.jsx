@@ -3,7 +3,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import './Kitchen.css'
 
-const API_URL = 'http://localhost:5000/api'
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+
 function handleLogout() {
   sessionStorage.removeItem('token')
   sessionStorage.removeItem('staff')
@@ -25,10 +26,10 @@ function Kitchen() {
     try {
       const [ordersResponse, drinksResponse] = await Promise.all([
         fetch(`${API_URL}/kitchen/orders`, {
-  headers: {
-    Authorization: `Bearer ${sessionStorage.getItem('token')}`,
-  },
-}),
+          headers: {
+            Authorization: `Bearer ${sessionStorage.getItem('token')}`,
+          },
+        }),
         fetch(`${API_URL}/drinks`),
       ])
 
@@ -41,9 +42,10 @@ function Kitchen() {
         drinksResponse.json(),
       ])
 
-    setOrders(ordersData)
+      setOrders(ordersData)
       setDrinks(drinksData)
       setError('')
+
       if (manual) setMessage('Orders refreshed successfully.')
     } catch (err) {
       setError(err.message || 'Could not connect to the server.')
@@ -74,9 +76,9 @@ function Kitchen() {
         {
           method: 'PATCH',
           headers: {
-  'Content-Type': 'application/json',
-  Authorization: `Bearer ${sessionStorage.getItem('token')}`,
-},
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${sessionStorage.getItem('token')}`,
+          },
           body: JSON.stringify({ status }),
         }
       )
@@ -119,20 +121,23 @@ function Kitchen() {
         <Link to="/" className="kitchen-home-link">
           ← BACK TO HOME
         </Link>
+
         <button
-  type="button"
-  className="kitchen-home-link"
-  onClick={handleLogout}
->
-  LOG OUT ↗
-</button>
+          type="button"
+          className="kitchen-home-link"
+          onClick={handleLogout}
+        >
+          LOG OUT ↗
+        </button>
       </header>
 
       <section className="kitchen-intro">
         <p className="kitchen-eyebrow">✦ STAFF ACCESS ✦</p>
+
         <h1>
           The <em>Kitchen</em>
         </h1>
+
         <p>
           Every order has a story. Let's make sure each one is
           beautifully brewed.

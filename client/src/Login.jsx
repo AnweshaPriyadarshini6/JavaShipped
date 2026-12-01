@@ -19,7 +19,7 @@ function Login() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/auth/login',
+        `${import.meta.env.VITE_API_URL}/auth/login`,
         {
           method: 'POST',
           headers: {
@@ -38,8 +38,8 @@ function Login() {
       sessionStorage.setItem('token', data.token)
       sessionStorage.setItem('staff', JSON.stringify(data.staff))
 
-     const destination = location.state?.from?.pathname || '/kitchen'
-navigate(destination, { replace: true })
+      const destination = location.state?.from?.pathname || '/kitchen'
+      navigate(destination, { replace: true })
     } catch (err) {
       setError(err.message || 'Could not connect to server.')
     } finally {

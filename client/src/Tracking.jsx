@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import './Tracking.css'
 
-const API_URL = 'http://localhost:5000/api/orders'
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
 function Tracking() {
   const [orderId, setOrderId] = useState('')
@@ -12,41 +12,39 @@ function Tracking() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [lastUpdated, setLastUpdated] = useState('')
-  
-const [cancelling, setCancelling] = useState(false)
-const [cancelMessage, setCancelMessage] = useState('')
+  const [cancelling, setCancelling] = useState(false)
+  const [cancelMessage, setCancelMessage] = useState('')
 
-async function handleCancelOrder() {
-  const confirmed = window.confirm(
-    'Are you sure you want to cancel this order?'
-  )
-
-  if (!confirmed || !order) return
-
-  setCancelling(true)
-  setCancelMessage('')
-
-  try {
-    const response = await fetch(
-      `${API_URL}/${encodeURIComponent(order.orderId)}`,
-      { method: 'DELETE' }
+  async function handleCancelOrder() {
+    const confirmed = window.confirm(
+      'Are you sure you want to cancel this order?'
     )
 
-    const data = await response.json()
+    if (!confirmed || !order) return
 
-    if (!response.ok) {
-      throw new Error(data.message || 'Could not cancel the order.')
+    setCancelling(true)
+    setCancelMessage('')
+
+    try {
+      const response = await fetch(
+        `${API_URL}/orders/${encodeURIComponent(order.orderId)}`,
+        { method: 'DELETE' }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Could not cancel the order.')
+      }
+
+      setOrder(data.order || { ...order, status: 'Cancelled' })
+      setCancelMessage('Your order has been cancelled successfully!')
+    } catch (err) {
+      setCancelMessage(err.message || 'Could not cancel the order.')
+    } finally {
+      setCancelling(false)
     }
-
-    setOrder(data.order || { ...order, status: 'Cancelled' })
-    setCancelMessage('Your order has been cancelled successfully!')
-  } catch (err) {
-    setCancelMessage(err.message || 'Could not cancel the order.')
-  } finally {
-    setCancelling(false)
   }
-}
-
 
   useEffect(() => {
     if (!searchedId) return
@@ -55,7 +53,7 @@ async function handleCancelOrder() {
 
     async function fetchOrder() {
       try {
-        const response = await fetch(API_URL)
+        const response = await fetch(`${API_URL}/orders`)
         const orders = await response.json()
 
         if (!response.ok) {
@@ -64,7 +62,7 @@ async function handleCancelOrder() {
 
         const foundOrder = orders.find(
           (item) =>
-            item.orderId.toLowerCase() === searchedId.toLowerCase()
+            item.orderId?.toLowerCase() === searchedId.toLowerCase()
         )
 
         if (!active) return
@@ -109,6 +107,7 @@ async function handleCancelOrder() {
 
     setOrder(null)
     setError('')
+    setCancelMessage('')
     setSearchedId(value)
   }
 
@@ -183,31 +182,30 @@ async function handleCancelOrder() {
               <span>Current Status</span>
               <strong>{order.status}</strong>
             </div>
-            
-{order.status === 'Received' && (
-  <button
-    type="button"
-    className="tracking-button"
-    onClick={handleCancelOrder}
-    disabled={cancelling}
-  >
-    {cancelling ? 'CANCELLING...' : 'CANCEL ORDER'}
-  </button>
-)}
 
-{cancelMessage && (
-  <p
-    className={
-      order.status === 'Cancelled'
-        ? 'tracking-message'
-        : 'tracking-error'
-    }
-    role="status"
-  >
-    {cancelMessage}
-  </p>
-)}
+            {order.status === 'Received' && (
+              <button
+                type="button"
+                className="tracking-button"
+                onClick={handleCancelOrder}
+                disabled={cancelling}
+              >
+                {cancelling ? 'CANCELLING...' : 'CANCEL ORDER'}
+              </button>
+            )}
 
+            {cancelMessage && (
+              <p
+                className={
+                  order.status === 'Cancelled'
+                    ? 'tracking-message'
+                    : 'tracking-error'
+                }
+                role="status"
+              >
+                {cancelMessage}
+              </p>
+            )}
 
             <div className="tracking-progress">
               {['Received', 'Being Prepared', 'Delivered'].map(

@@ -1,8 +1,10 @@
+
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import './Analytics.css'
 
-const API_URL = 'http://localhost:5000/api'
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+
 function handleLogout() {
   sessionStorage.removeItem('token')
   sessionStorage.removeItem('staff')
@@ -19,13 +21,13 @@ function Analytics() {
   const fetchAnalytics = useCallback(async () => {
     try {
       const [ordersResponse, drinksResponse] = await Promise.all([
-  fetch(`${API_URL}/kitchen/orders`, {
-    headers: {
-      Authorization: `Bearer ${sessionStorage.getItem('token')}`,
-    },
-  }),
-  fetch(`${API_URL}/drinks`),
-])
+        fetch(`${API_URL}/kitchen/orders`, {
+          headers: {
+            Authorization: `Bearer ${sessionStorage.getItem('token')}`,
+          },
+        }),
+        fetch(`${API_URL}/drinks`),
+      ])
 
       if (!ordersResponse.ok || !drinksResponse.ok) {
         throw new Error('Could not load analytics data.')
@@ -49,21 +51,24 @@ function Analytics() {
 
   useEffect(() => {
     fetchAnalytics()
+
     const interval = setInterval(fetchAnalytics, 5000)
+
     return () => clearInterval(interval)
   }, [fetchAnalytics])
 
   const totalOrders = orders.length
 
-const totalItems = orders.reduce(
-  (sum, order) => sum + Number(order.quantity || 1),
-  0
-)
+  const totalItems = orders.reduce(
+    (sum, order) => sum + Number(order.quantity || 1),
+    0
+  )
 
-const totalSales = orders.reduce(
-  (sum, order) => sum + Number(order.total || 0),
-  0
-)
+  const totalSales = orders.reduce(
+    (sum, order) =>
+      sum + Number(order.total ?? order.totalAmount ?? 0),
+    0
+  )
 
   const drinkStats = drinks.map((drink) => {
     const matchingOrders = orders.filter(
@@ -78,14 +83,15 @@ const totalSales = orders.reduce(
     )
 
     const sales = matchingOrders.reduce(
-      (sum, order) => sum + Number(order.total || 0),
+      (sum, order) =>
+        sum + Number(order.total ?? order.totalAmount ?? 0),
       0
     )
 
-   const percentage =
-  totalItems === 0
-    ? 0
-    : (orderCount / totalItems) * 100
+    const percentage =
+      totalItems === 0
+        ? 0
+        : (orderCount / totalItems) * 100
 
     return {
       ...drink,
@@ -104,22 +110,27 @@ const totalSales = orders.reduce(
         </Link>
 
         <nav className="analytics-nav">
-  <Link to="/">HOME</Link>
-  <Link to="/tracking">TRACK ORDER</Link>
-  <Link to="/kitchen">KITCHEN</Link>
-  <button type="button" onClick={handleLogout}>
-    LOG OUT
-  </button>
-</nav>
+          <Link to="/">HOME</Link>
+          <Link to="/tracking">TRACK ORDER</Link>
+          <Link to="/kitchen">KITCHEN</Link>
+          <button type="button" onClick={handleLogout}>
+            LOG OUT
+          </button>
+        </nav>
       </header>
 
       <section className="analytics-intro">
         <p className="analytics-eyebrow">✦ THE NUMBERS BEHIND THE MAGIC ✦</p>
-        <h1>Live <em>Analytics</em></h1>
+
+        <h1>
+          Live <em>Analytics</em>
+        </h1>
+
         <p>
           A closer look at every brew, every order, and every rupee earned
           after dark.
         </p>
+
         <span className="analytics-live">
           <span className="analytics-live-dot" />
           LIVE DATA · REFRESHES EVERY 5 SECONDS
@@ -165,11 +176,14 @@ const totalSales = orders.reduce(
                 <p className="analytics-eyebrow">THE CUSTOMER'S CHOICE</p>
                 <h2>Drink <em>Performance</em></h2>
               </div>
+
               <span>{drinks.length} DRINKS</span>
             </div>
 
             {drinkStats.length === 0 ? (
-              <p className="analytics-empty">No drinks found in the menu.</p>
+              <p className="analytics-empty">
+                No drinks found in the menu.
+              </p>
             ) : (
               <div className="analytics-drink-grid">
                 {drinkStats.map((drink) => (
@@ -186,6 +200,7 @@ const totalSales = orders.reduce(
 
                     <div className="analytics-drink-content">
                       <h3>{drink.name}</h3>
+
                       <div className="analytics-stat-row">
                         <span>Orders</span>
                         <strong>{drink.orderCount}</strong>
@@ -193,7 +208,9 @@ const totalSales = orders.reduce(
 
                       <div className="analytics-stat-row">
                         <span>Sales</span>
-                        <strong>₹{drink.sales.toLocaleString('en-IN')}</strong>
+                        <strong>
+                          ₹{drink.sales.toLocaleString('en-IN')}
+                        </strong>
                       </div>
 
                       <div className="analytics-stat-row">
@@ -235,6 +252,7 @@ const totalSales = orders.reduce(
                     <th>Order Share</th>
                   </tr>
                 </thead>
+
                 <tbody>
                   {drinkStats.map((drink) => (
                     <tr key={drink._id}>
@@ -245,17 +263,13 @@ const totalSales = orders.reduce(
                     </tr>
                   ))}
                 </tbody>
+
                 <tfoot>
                   <tr>
                     <th>Total</th>
-                    <th>
-                      {orders.reduce(
-                        (sum, order) => sum + Number(order.quantity || 1),
-                        0
-                      )}
-                    </th>
+                    <th>{totalItems}</th>
                     <th>₹{totalSales.toLocaleString('en-IN')}</th>
-                  <th>{totalItems === 0 ? '0.0%' : '100.0%'}</th>
+                    <th>{totalItems === 0 ? '0.0%' : '100.0%'}</th>
                   </tr>
                 </tfoot>
               </table>
