@@ -1,0 +1,246 @@
+
+
+.kitchen-page {
+  min-height: 100vh;
+  padding: 0 7%;
+  background:
+    linear-gradient(
+      rgba(16, 14, 13, 0.82),
+      rgba(16, 14, 13, 0.92)
+    ),
+    url('/images/images/kitchen-interior.png.jpeg')
+      center center / cover fixed no-repeat;
+  color: #eee4d5;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+
+.kitchen-header {
+  min-height: 95px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #40352b;
+}
+
+.kitchen-brand {
+  color: #d8b982;
+  font-size: 1.15rem;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-decoration: none;
+}
+
+.kitchen-brand span {
+  display: block;
+  margin-top: 7px;
+  color: #a99b87;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+}
+
+.kitchen-home-link {
+  color: #d8b982;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.kitchen-intro {
+  max-width: 760px;
+  margin: 65px auto 45px;
+  text-align: center;
+}
+
+.kitchen-eyebrow {
+  color: #c7a36b;
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.kitchen-intro h1 {
+  margin: 18px 0;
+  font-size: clamp(2.6rem, 7vw, 4.8rem);
+  font-weight: normal;
+}
+
+.kitchen-intro h1 em {
+  color: #c7a36b;
+}
+
+.kitchen-intro > p:not(.kitchen-eyebrow) {
+  color: #bdb1a0;
+  line-height: 1.8;
+}
+
+.kitchen-refresh,
+.kitchen-status-button {
+  margin-top: 20px;
+  padding: 14px 22px;
+  border: 1px solid #b89358;
+  background: #b89358;
+  color: #17110c;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  transition: background 0.2s ease;
+}
+
+.kitchen-refresh:hover,
+.kitchen-status-button:hover {
+  background: #dec28f;
+}
+
+.kitchen-orders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 24px;
+  margin: 0 auto 70px;
+  max-width: 1250px;
+}
+
+.kitchen-order-card {
+  padding: 26px;
+  border: 1px solid #514131;
+  background: #191512;
+}
+
+.kitchen-order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #40352b;
+}
+
+.kitchen-order-top h2 {
+  margin: 8px 0 0;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.kitchen-status {
+  padding: 7px 10px;
+  border: 1px solid #78613e;
+  color: #e1c18b;
+  font-family: Arial, sans-serif;
+  font-size: 0.65rem;
+  text-align: center;
+}
+
+.kitchen-status-being-prepared {
+  border-color: #9d7745;
+  color: #edbd76;
+}
+
+.kitchen-status-delivered {
+  border-color: #557e61;
+  color: #9acba5;
+}
+
+.kitchen-order-details {
+  padding: 12px 0;
+}
+
+.kitchen-order-details p {
+  color: #c6b9a8;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.kitchen-order-details strong {
+  color: #eee4d5;
+}
+
+.kitchen-status-button {
+  width: 100%;
+  line-height: 1.5;
+}
+
+.kitchen-status-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.kitchen-empty,
+.kitchen-message,
+.kitchen-error {
+  margin: 30px auto;
+  max-width: 800px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.kitchen-empty {
+  color: #bdb1a0;
+}
+
+.kitchen-message {
+  color: #a9d5ae;
+}
+
+.kitchen-error {
+  color: #ef9999;
+}
+
+.kitchen-complete {
+  color: #a9d5ae;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.kitchen-footer {
+  padding: 30px 0;
+  border-top: 1px solid #40352b;
+  color: #938575;
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .kitchen-page {
+    padding: 0 5%;
+  }
+
+  .kitchen-header {
+    min-height: 80px;
+  }
+
+  .kitchen-brand {
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+  }
+
+  .kitchen-home-link {
+    font-size: 0.65rem;
+  }
+
+  .kitchen-intro {
+    margin-top: 45px;
+  }
+
+  .kitchen-order-card {
+    padding: 20px;
+  }
+}
+
+.kitchen-drink-image {
+  display: block;
+  width: 100%;
+  height: 220px;
+  margin: 20px 0;
+  object-fit: cover;
+  border: 1px solid #514131;
+  background: #100e0d;
+}
+
+.kitchen-refresh:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

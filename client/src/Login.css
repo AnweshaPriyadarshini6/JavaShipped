@@ -1,0 +1,128 @@
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 6%;
+  background:
+    linear-gradient(rgba(16, 14, 13, 0.82), rgba(16, 14, 13, 0.94)),
+    url('/images/images/kitchen-interior.png.jpeg')
+    center / cover fixed no-repeat;
+  color: #eee4d5;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 45px;
+  border: 1px solid #514131;
+  background: rgba(25, 21, 18, 0.96);
+  text-align: center;
+}
+
+.login-brand {
+  display: inline-block;
+  margin-bottom: 45px;
+  color: #d8b982;
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-decoration: none;
+}
+
+.login-brand span {
+  display: block;
+  margin-top: 8px;
+  color: #a99b87;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+}
+
+.login-eyebrow {
+  color: #c7a36b;
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+}
+
+.login-card h1 {
+  margin: 18px 0;
+  font-size: 2.8rem;
+  font-weight: normal;
+}
+
+.login-card h1 em {
+  color: #c7a36b;
+}
+
+.login-description {
+  margin-bottom: 30px;
+  color: #bdb1a0;
+  line-height: 1.7;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.login-card label {
+  margin-top: 12px;
+  color: #d8b982;
+  font-size: 0.85rem;
+}
+
+.login-card input {
+  padding: 14px;
+  border: 1px solid #514131;
+  background: #100e0d;
+  color: #eee4d5;
+  outline: none;
+}
+
+.login-card input:focus {
+  border-color: #c7a36b;
+}
+
+.login-card button {
+  margin-top: 22px;
+  padding: 15px;
+  border: 1px solid #b89358;
+  background: #b89358;
+  color: #17110c;
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.login-card button:hover {
+  background: #dec28f;
+}
+
+.login-card button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.login-error {
+  color: #ef9999;
+  font-size: 0.85rem;
+}
+
+.login-back {
+  display: inline-block;
+  margin-top: 30px;
+  color: #d8b982;
+  font-size: 0.75rem;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 30px 22px;
+  }
+}
